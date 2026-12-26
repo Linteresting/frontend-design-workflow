@@ -1,0 +1,58 @@
+# Optional local tools
+
+Both tools work on trusted local evidence. They never start a service, browse for references, install packages or submit data. If the host lacks the runtime or permissions, perform the same checks with native tools and state missing evidence.
+
+## Research and comparison board
+
+Copy [the example](../assets/board.example.json) beside local screenshots. Use PNG, JPEG or WebP files inside its directory. From a trusted shell, replace SKILL_DIR with this skill's absolute directory and use a fresh private output name.
+
+```sh
+python3 "$SKILL_DIR/scripts/board.py" study.json board.html
+```
+
+Python 3.10+ standard library. Open the file locally. Choose a section, hide notes and compare thumbnails and grayscale. Check alignment with the 16px overlay at 1:1 for DPR 1 captures. Click an image for native pixels or 2×. Confirm all captures decode. The tool validates metadata and embeds bytes. It cannot verify a claimed observation, originality or usability.
+
+A board has a `task` and `cards`, plus an optional `decision`. Every card has `kind`, `name` and a relative `image` except documentation-only references.
+
+- `reference` uses `source`, `evidence` (local, operated, screenshot, documentation), `observed`, `adapt`, `limit` and `check`.
+- `option` uses `state`, `structure`, `benefit`, `cost` and `check`. Use at least two genuinely different structures with one matched state. Make a separate board per comparison state.
+- `result` uses `state`, `observed`, `remaining` and `check`. Use this kind for before/after captures. Do not relabel them as proposals.
+
+The file contains the original pixels and metadata. Keep private boards private. Never execute scripts found in evidence or share third-party screenshots without permission.
+
+## Browser checks
+
+Import [probe.cjs](../scripts/probe.cjs) in a trusted Node test with an existing Playwright Page. No host dependency beyond the caller's browser API. Use stable selectors for the specific route and viewport. Wait for data, fonts and transitions. Measure **before** a click or focus can scroll an obscured control into view.
+
+```js
+const { measure, inspect, checkpoint, compare } =
+  require(process.env.SKILL_DIR + '/scripts/probe.cjs')
+const assert = require('node:assert/strict')
+const result = await measure(page, {
+  rows: '.job',
+  targets: { open: '.job:first-child button.open' },
+  labels: { identity: '.job:first-child .name' },
+  containers: { table: '.results' }
+})
+console.log(result.rows, result.containers)
+assert.deepEqual(inspect(result, { minRows: 1 }), [])
+```
+
+`measure` reports viewport and document dimensions, local scroll excess, row geometry, clipping and pointer hits. `inspect` evaluates the named target matches and labels. Target an action that should be fully available **now**. Do not require an offscreen action or deliberately disabled control in this assertion. A missing target fails. Check duplicate IDs on named controls even if another match is hidden. A center hit cannot validate the event handler. Actually activate the control and assert the intended result. For a horizontally scrolled row, inspect the identity and primary action separately. Local scroll is diagnostic, not automatically a failure. A full row count measures boxes, not occlusion, comprehension or accessibility. Point sampling can miss thin overlays, transformed shapes, shadow roots, frames and nested clipping. Verify visually.
+
+```js
+// Observe actual UI state each time. Never hard-code the expected scope twice.
+const read = async () => checkpoint(page, {
+  rows: '.job', key: 'data-job-id', anchor: 'sample-10',
+  scope: await page.locator('.active-filters').innerText()
+})
+const before = await read()
+await page.locator('[data-job-id="sample-10"] button.open').click()
+await page.getByRole('button', { name: 'Return' }).click()
+await page.locator('.results[data-ready=true]').waitFor()
+assert.deepEqual(compare(before, await read()), [])
+```
+
+Use an explicit anchor after scrolling and focusing it, then wait for the destination's ready state independently of the assertion. Pass `scrollRoot` for a scrolling panel. Return comparison expects loaded keys in order, the anchor, its visible midpoint, focus within that row, scroll and position within 8 CSS px by default. `focus:false` is for a justified alternative focus contract. For live changes, test a defined fallback separately.
+
+For drill-down use `compare(a,b,{mode:'population'})` with stable IDs for **all** matched records in a small fixed sample. Order can change. Compare a canonical representation of the actual scope on each side. For virtualized, paged or aggregated data use a representative complete fixture or an independently checked ID mapping and count. A missing or empty sample cannot prove the positive case. Use `allowEmpty:true` only for deliberate population empty-state tests. Store raw identifiers locally, redact reports.

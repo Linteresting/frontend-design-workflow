@@ -1,0 +1,75 @@
+"""Read built-in and explicitly named project lessons. No directory scan or writes."""
+import argparse
+import json
+from pathlib import Path
+import re
+
+FIELDS = ('id', 'symptom', 'intervention', 'control')
+HINTS = {
+    'C01': '表格 遮挡 操作列 裁切 横向滚动 clipping table',
+    'C02': '筛选 范围 数量 穿透 统计 drill-down filter count',
+    'C03': '返回 焦点 加载更多 恢复 滚动 backup scroll restore',
+    'C04': '手机 密度 长名称 移动端 截断 中文 mobile density',
+    'C05': '图表 缺测 单位 零值 单位缺失 charts zero',
+    'C06': '表单 草稿 重试 冲突 保存 draft form conflict',
+    'C07': '色彩 对比 状态 深色 灰度 contrast grayscale',
+    'C08': '跳动 批量 选择 位移 layout shift batch',
+    'C09': '按钮 无响应 点击 事件 重复 绑定 duplicate id',
+}
+
+
+def bundled():
+    guide = Path(__file__).resolve().parents[1] / 'references' / 'cases.md'
+    rows = []
+    for line in guide.read_text(encoding='utf8').splitlines():
+        if re.match(r'^\| C\d+ \|', line):
+            fields = [cell.strip() for cell in line.strip('|').split('|')]
+            if len(fields) != len(FIELDS) or not all(fields):
+                raise ValueError('Malformed casebook')
+            rows.append(dict(zip(FIELDS, fields)))
+    if len(rows) != len(HINTS) or {r['id'] for r in rows} != set(HINTS):
+        raise ValueError('Case IDs and terms differ')
+    return rows
+
+
+def project(path):
+    if not path.is_file() or path.stat().st_size > 2 * 1024 * 1024:
+        raise ValueError('Supply one local JSONL file up to 2 MiB')
+    seen = set()
+    for n, line in enumerate(path.read_text(encoding='utf8').splitlines(), start=1):
+        if not line.strip():
+            continue
+        case = json.loads(line)
+        if not isinstance(case, dict) or any(not isinstance(case.get(key), str)
+                or not case[key].strip() for key in (*FIELDS, 'evidence')):
+            raise ValueError(f'Missing project case field on line {n}')
+        key = case['id']
+        if not re.fullmatch('P-[A-Za-z0-9_-]+', key) or key in seen:
+            raise ValueError(f'Invalid or duplicate local ID on line {n}')
+        seen.add(key)
+        yield {k: case[k] for k in (*FIELDS, 'evidence')}
+
+
+def search(rows, query):
+    terms = set(query.casefold().split())
+    ranked = []
+    for row in rows:
+        body = ' '.join([*row.values(), HINTS.get(row['id'], '')]).casefold()
+        score = sum(term in body for term in terms)
+        if not terms or score:
+            ranked.append((score, row))
+    return [r for _, r in sorted(ranked, key=lambda pair: -pair[0])]
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('query', nargs='*')
+    parser.add_argument('--project', type=Path, help='An explicitly selected private case file')
+    args = parser.parse_args()
+    try:
+        records = bundled()
+        if args.project:
+            records.extend(project(args.project))
+        print(json.dumps(search(records, ' '.join(args.query)), ensure_ascii=False, indent=2))
+    except (OSError, ValueError, RecursionError) as exc:
+        parser.error(str(exc))

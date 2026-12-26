@@ -4,7 +4,16 @@
 
 [English](README.md) · [查看完整指令](skills/frontend-design-workflow/SKILL.md) · [测试方法](evals/README.md)
 
-**v0.1.0** · [试用说明](evals/v0.1.0.md) · [下载离线交互对照](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.1.0/frontend-workflow-demo.html)
+**v0.2.0** · [验证记录与边界](evals/v0.2.0.md) · [离线样板](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [上一版](evals/v0.1.0.md)
+
+## 这版增加了什么
+
+- 明确区分亲自操作、看过截图、读过说明和本地材料。根据同一批内容比较两种真正不同的结构，并保留弃选理由。
+- 收录 [11 类页面方法](skills/frontend-design-workflow/references/patterns.md)，涵盖高密度表格、表单、详情、移动端和创意页面。小修复走短路径。
+- [本地工具](skills/frontend-design-workflow/references/tools.md)支持灰阶、对齐网格、原尺寸和放大检查。浏览器探针检查容器、点击命中、筛选范围以及从详情返回时的列表位置和焦点。
+- [经验库](skills/frontend-design-workflow/references/cases.md)可用中英文关键词查询，支持显式指定项目私有案例。不会自动扫描、上传或修改项目。
+
+上述脚本均为可选项。基础工作流只需读取 Markdown。没有浏览器或图片时应如实说明证据限制。
 
 ## 安装与试用
 
@@ -32,7 +41,7 @@ npx skills add Linteresting/frontend-design-workflow --skill frontend-design-wor
 |---|---|---|
 | ![省略](research/probe/ellipsis.png) | ![换行](research/probe/wrap.png) | ![分公司优先](research/probe/branch.png) |
 
-上图是手工构造的[中文排版实验](docs/04-pilots.md)，与模型生成效果对照分开。没有浏览器或视觉工具时，明确标注未验证项。初版尚未完成真人盲评。
+上图是手工构造的[中文排版实验](docs/04-pilots.md)，与模型生成效果对照分开。没有浏览器或视觉工具时，明确标注未验证项。尚未完成跨产品真人盲评。
 
 ## 设计资料
 

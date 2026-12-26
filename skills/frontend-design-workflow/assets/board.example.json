@@ -1,0 +1,22 @@
+{
+  "task": "Find the delayed repair before opening the wrong job",
+  "cards": [
+    {
+      "kind": "reference", "name": "Current worklist", "source": "Local fixture",
+      "evidence": "local", "image": "current.png",
+      "observed": "The job name and ticket are aligned but the delay is below the fold.",
+      "adapt": "Keep identity and ticket together.", "limit": "No room for a second toolbar.",
+      "check": "Locate the delayed job on the first screen."
+    },
+    {
+      "kind": "option", "name": "Queue", "image": "queue.png", "state": "set-1 · open · 1200×760",
+      "structure": "Exceptions above a full-width list", "benefit": "More columns fit.",
+      "cost": "A separate visit to inspect details.", "check": "Return to job ten."
+    },
+    {
+      "kind": "option", "name": "Inspection", "image": "split.png", "state": "set-1 · open · 1200×760",
+      "structure": "List beside a persistent inspector", "benefit": "Quick comparison with the next record.",
+      "cost": "Less width per title.", "check": "Verify both long titles at laptop width."
+    }
+  ]
+}

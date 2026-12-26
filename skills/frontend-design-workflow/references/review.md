@@ -1,27 +1,28 @@
-# Verify the first delivery
+# Verify a first delivery
 
-## Inspect before explaining
+## Operate a meaningful path
 
-Look at the result without the design rationale. What is the first object, what can the user do, and which two items could be confused? At reduced scale check grouping and emphasis. At native scale check actual glyphs, baselines, number columns, asset crop, edges, button targets and empty space. Inspect a scroll position and the hardest overlay when applicable. Identify the weakest view and decide what to change there.
+- Start in a trusted fixture with an explicit success condition. Confirm the object and scope **before** acting. Use the main action, an error or empty state, and a return. Try keyboard and applicable touch paths. Never trigger live transactions just to test.
+- For a filtered view, follow a count or summary. Compare predicates, denominator and stable identities, including when two populations have equal counts. A subset view may show fewer rows, but must make scope and pagination clear. Label any intentional reset before navigation.
+- Go beyond the first chunk, open a noninitial record, then exercise the visible return and browser Back separately. Check filters, sort, page or loaded range, object, scroll and useful focus. Also test an item that disappears or changes. Never restore stale state across accounts.
+- For editing, try canceled navigation, late response, duplicate submission protection and retry. Inspect drafts, IME input, Tab order, Escape and pointer targets. For a modal, ensure focus remains usable when it closes.
+- Check selected meaning without color, actual contrast, text zoom, reduced motion and dynamic transitions separately from stable captures. Respect platform-specific exceptions for genuinely two-dimensional content. Automated checks alone cannot certify accessibility.
 
-## Follow one real path
+## Inspect and measure
 
-Use trusted fixtures or permitted local state. Capture comparable states with the same browser, fonts, theme, viewport and data. Include the main device, narrowest supported viewport and relevant breakpoints or zoom. Wait for fonts and essential content. Check motion separately if screenshots suppress it.
+Follow [refinement](polish.md). Use matching browser, data, theme, fonts, scroll and viewport. Wait for application readiness and fonts. Capture a typical laptop, narrow target and actual breakpoint neighbors. For wide tools, test at least one intermediate width where fixed columns and the sidebar compete. Look inside the nearest clipping container even if the document fits.
 
-- Follow the main action, one failure or empty state, and a return. Check selected item, input preservation and scope of destructive actions. Do not trigger a real transaction for QA.
-- Try Tab, Enter and Escape as appropriate. Check where focus goes when controls disappear. Verify readable status without color, contrast against actual surfaces, reduced motion and touch reach. Account for legitimate two-dimensional tables. Distinguish local scrolling from page overflow.
-- Check bounding boxes and computed styles to explain a suspected issue. Treat screenshot diffs and automation as clues. A green script cannot decide whether the page looks mature or certify accessibility.
-- If visual tools are absent, perform available source or DOM checks. Report exactly which views, interactions or assistive technologies remain unverified.
+Measure the first meaningful row, number of complete records, and whether the primary control is visible and hit-testable before programmatic scrolling. Check the rightmost action, a sticky overlay and a repeated long name. Test a second view after scrolling. Mark expected local scrolling separately. A larger count can hide reduced legibility or fewer fields.
+
+Use the optional [probe](tools.md) for repeated checks. If tools are missing, document manual evidence and unknowns. Never infer visual quality from counts, a clean log or the existence of files.
 
 ## Repair and close
 
-For reviews report issue → affected task → precise evidence → smallest remedy → retest. If implementation is authorized, fix the most consequential in-scope issue, then recheck under the original conditions and a neighboring state. Avoid changing baselines to make tests pass. If iterations stop improving the result, revisit the assumption and report remaining blockers instead of cosmetic churn.
-
 | Impact | Example | Response |
 |---|---|---|
-| P0 | Draft loss, wrong irreversible action or impossible main path | Block a pass and prioritize recovery |
-| P1 | Indistinguishable choices, inaccessible essential control | Resolve or explicitly mark blocked |
-| P2 | Noticeable local alignment or wrapping defect | Repair within scope and compare |
-| P3 | Taste preference without a demonstrated task impact | Explain the trade-off, avoid unrequested restyling |
+| P0 | Lost work, irreversible error, impossible primary task | Block a pass. Prioritize safe recovery |
+| P1 | Ambiguous identity, lost decision context or essential action obstructed | Resolve or report as blocked |
+| P2 | Noticeable wrapping or alignment flaw | Refine and compare if in scope |
+| P3 | Taste preference | Explain trade-offs without gratuitous changes |
 
-If a record is needed use [finding](../assets/finding.md). Keep raw traces and private fixtures out of shared deliverables.
+For a review report user impact, location, evidence, smallest remedy and retest. For implementation repair the cause and rerun the failing condition plus a neighboring state. If repeated changes stall, reconsider the layout hypothesis. Never silently replace a failing baseline. Use [finding](../assets/finding.md) only for a requested or useful project record.

@@ -1,9 +1,10 @@
-# [Product / screen / date]
+# [Surface, date, decision status]
 
-- Decision the reader must make before acting
-- Strongest existing pattern or reference, evidence type and what it cannot establish
-- Chosen composition, dominant element, quiet elements and why
-- Trade-off, rejected option and condition that would change the decision
-- Component or token location and any narrowly scoped exception
-- Viewport, sample state and check that would catch a regression
-- Observed result, evidence, unresolved limits and approval status
+- First decision, highest-cost mistake, inherited constraints
+- Reference and evidence type, observation, adaptation and limit
+- Same fixture, viewport, state and structure A / B
+- First glance, role of type, imagery, negative space and movement
+- Choice, strongest argument for the other direction, evidence that would reverse the choice
+- Shared components, tokens, exceptions and neighboring screen
+- Critical action, return point, worst-width observation and remaining limits
+- Experimental / accepted by user / superseded

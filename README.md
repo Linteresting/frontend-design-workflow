@@ -4,17 +4,13 @@
 
 [简体中文](README.zh-CN.md) · [Read the skill](skills/frontend-design-workflow/SKILL.md) · [Evaluation protocol](evals/README.md)
 
-**v0.1.0** · [Pilot results](evals/v0.1.0.md) · [Download and try both versions offline](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.1.0/frontend-workflow-demo.html)
+**v0.2.0** · [Validation and limits](evals/v0.2.0.md) · [Offline example board](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [Previous pilot](evals/v0.1.0.md)
 
-### A small design decision
+### New in this version
 
-Which record belongs to the Songjiang branch? Three treatments of the same fictional supplier names at a 390 px viewport. All three passed a page overflow check.
+Study real screens with traceable observations. Compare structurally different samples with the same content. Choose from [11 page patterns](skills/frontend-design-workflow/references/patterns.md) and verify the weakest state.
 
-| Truncated | Wrapped | Branch first |
-|---|---|---|
-| ![Both distinguishing suffixes hidden](research/probe/ellipsis.png) | ![The full names wrap mid-place-name](research/probe/wrap.png) | ![The branch is a separate heading](research/probe/branch.png) |
-
-The third version uses a known branch field. With only raw names, keep their full text available. [Measurements](research/probe/measurements.json) · [Source](research/probe/fixture.html). This hand-authored experiment motivated the workflow. It is not an AI benchmark score.
+Optional [local tools](skills/frontend-design-workflow/references/tools.md) generate an offline inspection board from your captures, or measure reachability and return context inside an existing Playwright test. Look up failures in a [searchable casebook](skills/frontend-design-workflow/references/cases.md). No service, bundled browser, analytics or account required. All steps have a manual path.
 
 ## Install in a project
 
@@ -41,7 +37,7 @@ In Codex, invoke the skill explicitly. Use your host's native invocation elsewhe
 - Implement one meaningful path with realistic content. Inspect its weakest state, repair and retest before expanding.
 - Keep existing components and brand decisions in their own projects. Report what was actually observed.
 
-Browser and visual tools belong to the host. Without them the skill requests narrower evidence and marks gaps. No cross-agent quality guarantee. The first release is a pilot. See [benchmarks](evals/README.md) for the scope and [research notes](docs/01-research.md) for design influences.
+Browser and visual tools belong to the host. Without them the skill requests narrower evidence and marks gaps. No cross-agent quality guarantee. The design process and helpers can be used separately. See [benchmarks](evals/README.md) for the scope and [research notes](docs/01-research.md) for design influences.
 
 ## Contributing
 

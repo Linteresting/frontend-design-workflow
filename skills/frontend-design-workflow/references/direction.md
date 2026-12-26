@@ -1,34 +1,28 @@
-# Choosing a direction
+# Choose between real alternatives
 
-## Start with the failure that matters
+## Before making the samples
 
-Write one working sentence. “On [device], [person] needs to identify [object] by [distinction], then [action] without [failure].” Also name a feeling and its visible consequence. A calm editor might keep the text origin still while save status changes. An urgent tool might expose the exception and its cause in the same scan.
+Write one sentence about the first decision and one about tone. Translate adjectives into a concrete choice, e.g. “calm during typing” means a fixed text origin while save status changes. List the non-negotiable content, identity, dangerous actions, constraints and recovery route. Freeze a short scenario, one content set, state and viewport.
 
-## Look for peers before choosing a visual language
+For a new product or open redesign with competing priorities, generate **two distinct, rendered compositions** of that slice. Add a third only for a genuinely different hypothesis. Small HTML/CSS studies using the same tokens are sufficient. A supplied final reference, tiny fix or fixed team pattern usually needs one path. If only prose is possible, call it a hypothesis and leave visual selection unverified.
 
-For an open brief, inspect the product's best existing surface first. If research is permitted and available, seek real examples by **task + object + state + device**. For example, search for a mobile inventory count discrepancy view. Prefer product documentation, accessible demos or actual screens with comparable density. A marketing site can establish tone. It rarely demonstrates editing or recovery.
+## What counts as different
 
-Pick one structural anchor, then look elsewhere only for a missing detail. Prefer direct evidence. Record a link or local path, what was actually observed (operated, screenshot, description), a decision, its limit and how to test it. If access fails, use local evidence and state the gap. Do not reproduce assets, branding or distinctive artwork without permission.
+Vary the lead object, relationship between content and tools, or way of moving through work. Test in grayscale by hiding the brand. Someone should be able to describe two different structures.
 
-| Candidate source | Question to investigate | Counterexample |
-|---|---|---|
-| [Linear display options](https://linear.app/docs/display-options) | How can one default order surface work without configuration? | Grouping can slow a known-item lookup |
-| [Carbon data tables](https://carbondesignsystem.com/components/data-table/usage/) | How do actions follow a selection? | A changing toolbar can move the target or conceal selection scope |
-| [GOV.UK error summary](https://design-system.service.gov.uk/components/error-summary/) | How does a failed form lead back to a field? | Stealing focus during continuous writing breaks composition |
+| Situation | First candidate | Challenger | Deciding observation |
+|---|---|---|---|
+| Exception-heavy tool | Chronological activity and filters | Exceptions with a reason and immediate next action | Can the correct object be opened before scrolling past unrelated activity? |
+| Queue and details | Full-width comparison with inline expansion | Persistent list next to a selected detail | Can a reader see distinguishing fields and inspect the next record without reorienting? |
+| Long entry | One continuous, grouped form | A staged editor with persistent summary | Can an experienced operator edit an earlier value without losing later work? |
+| Event or product | Typographic composition with a material detail | A working sample with surrounding narrative | Is the offer clear and is the key fact or action still visible at the tight crop? |
+| Reader | Single continuous page | Context rail and an uninterrupted reading column | Does the rail justify its cost at laptop width? |
 
-These are research leads. Cite them as inspected only after accessing the relevant evidence. Avoid a collage of unrelated design systems.
+## Compare and commit
 
-## Direct the first view
+1. Put matched renders side by side. Inspect the narrow state for both if it can reverse the choice. Compare without rationale first. Record the first fixation, hierarchy at thumbnail scale, place to act, likely failure, and the strongest unique element.
+2. Exclude candidates that obscure identity, lose a required action, invent data, or cannot honor accessibility or platform constraints. Do not average a task failure into an aesthetic score.
+3. Choose the remaining composition with the strongest task evidence and least unnecessary complexity. Retain one intentional signature, such as an aligned delivery sequence or carefully typeset reading measure. Give the unselected option its strongest argument. State what would reverse the choice.
+4. Prototype the hardest path including recovery and return before multiplying components. Revisit the choice if the real state contradicts the sample. Ask for a preference only when it matters to product direction.
 
-| Product | Lead with | Detail that makes it feel finished |
-|---|---|---|
-| Work queue | The distinction needed to choose the right row | Shared column edges, stable sort, quiet repeated values, obvious exceptions |
-| Reading or creation | The material itself and the return point | Line measure from actual script, stable caret, local feedback that stays legible |
-| Data exploration | The question and its evidence | Units attached to values, visible gaps, scales and legends tied to the selected range |
-| Editorial, event or brand | A subject-specific asset, composition or typographic idea | Carry its proportion or rhythm below the fold, preserve the subject when cropping, make the next action clear |
-
-Use scale and grouping to create hierarchy before adding borders or effects. Give the strongest contrast to what matters. Check the design in grayscale and at thumbnail scale. Use intentional whitespace, including enough compression when fast comparison matters. Motion should explain a change or express the subject, with a usable reduced-motion state.
-
-## Decide with a sample
-
-If two directions have different consequences, compare the same content under both. For example, measure whether a permanent side panel leaves the deciding fields readable. When the choice is clear, proceed directly. Build one representative path with a difficult input, a state change and a return. Inspect its weakest state before expanding. A beautiful hero cannot approve an unfinished page.
+The [board manifest](../assets/board.example.json) illustrates the optional offline review format. Use the [decision note](../assets/decision.md) for a requested or durable handoff.

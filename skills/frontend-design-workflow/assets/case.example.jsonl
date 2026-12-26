@@ -1,0 +1,1 @@
+{"id":"P-01","symptom":"A mobile list lost the selected row after closing a ticket","intervention":"Restore by stable item key after rows render","control":"If the record was removed, focus a named fallback instead","evidence":"Synthetic job-10, failing row count 6 and passing row count 14, keyboard return"}

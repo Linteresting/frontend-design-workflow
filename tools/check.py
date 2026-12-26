@@ -30,11 +30,20 @@ for file in [*root.glob('README*.md'), *root.glob('docs/*.md'), *root.glob('eval
         require(target.is_relative_to(base) and target.exists(), f'Broken path in {file}: {ref}')
 
 for file in skill.rglob('*'):
+    if '__pycache__' in file.parts:
+        continue
     require(not file.is_symlink(), f'Unexpected link {file}')
     if file.is_file():
-        require(file.suffix in {'.md','.yaml','.txt'}, f'Unexpected payload {file}')
+        require(file.suffix in {'.md','.yaml','.txt','.py','.cjs','.json','.jsonl'}, f'Unexpected payload {file}')
         require('[TODO' not in file.read_text(), f'Scaffold in {file}')
 
+scripts = {p.name for p in (skill/'scripts').iterdir() if p.is_file()}
+require(scripts == {'casebook.py','board.py','probe.cjs'}, 'Unexpected script bundle')
+for py in (skill / 'scripts').glob('*.py'):
+    compile(py.read_text(), str(py), 'exec')
+manifest=json.loads((skill/'assets/board.example.json').read_text())
+require(len({c.get('structure') for c in manifest['cards'] if c['kind']=='option'})>=2,'Missing directional example')
+require(len(re.findall(r'^## [0-9]+[.]', (skill/'references/patterns.md').read_text(), re.M)) == 11, 'Check the surface index')
 sys.path.insert(0, str(root / 'evals'))
 from freeze import hashes
 require(hashes()==json.loads((root / 'evals/inputs.json').read_text()),'Benchmark inputs drifted')
