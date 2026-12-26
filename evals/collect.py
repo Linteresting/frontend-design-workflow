@@ -1,5 +1,5 @@
 """Freeze outputs from trusted local runs. Never execute downloaded pages here."""
-import argparse, hashlib, json, os, pathlib, shutil, subprocess, time
+import argparse, hashlib, json, pathlib, shutil, subprocess, time
 from freeze import CASES, inputs, hashes, ROOT
 
 def digest(path):

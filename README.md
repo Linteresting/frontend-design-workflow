@@ -4,6 +4,8 @@
 
 [简体中文](README.zh-CN.md) · [Read the skill](skills/frontend-design-workflow/SKILL.md) · [Evaluation protocol](evals/README.md)
 
+**v0.1.0** · [Pilot results](evals/v0.1.0.md) · [Download and try both versions offline](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.1.0/frontend-workflow-demo.html)
+
 ### A small design decision
 
 Which record belongs to the Songjiang branch? Three treatments of the same fictional supplier names at a 390 px viewport. All three passed a page overflow check.

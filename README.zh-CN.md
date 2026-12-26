@@ -4,6 +4,8 @@
 
 [English](README.md) · [查看完整指令](skills/frontend-design-workflow/SKILL.md) · [测试方法](evals/README.md)
 
+**v0.1.0** · [试用说明](evals/v0.1.0.md) · [下载离线交互对照](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.1.0/frontend-workflow-demo.html)
+
 ## 安装与试用
 
 在希望试用的项目中执行以下命令。默认按项目安装，建议先在隔离目录试用。
