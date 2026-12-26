@@ -4,11 +4,12 @@
 
 [English](README.md) · [查看完整指令](skills/frontend-design-workflow/SKILL.md) · [测试方法](evals/README.md)
 
-**v0.2.1** · [验证记录与边界](evals/v0.2.1.md) · [离线样板](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [上一版](evals/v0.1.0.md)
+**v0.2.2** · [验证记录与边界](evals/v0.2.2.md) · [离线样板](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [上一版](evals/v0.1.0.md)
 
 ## 这版增加了什么
 
-- [交互与布局检查](skills/frontend-design-workflow/references/contracts.md)覆盖双栏点击意图、首屏下方的卡片对齐、筛选区换行和同级操作。新增可选的布局与选中项探针。
+- [交互与布局检查](skills/frontend-design-workflow/references/contracts.md)增加了弹窗内的选择器和分页控件。可选探针能测相邻控件的间距和短文本的实际行数。
+- [复验流程](skills/frontend-design-workflow/references/review.md)对比首次和再次进入，检查关联记录是否打开，以及查看旧记录后新建时是否夹带旧值。
 
 - 明确区分亲自操作、看过截图、读过说明和本地材料。根据同一批内容比较两种真正不同的结构，并保留弃选理由。
 - 收录 [11 类页面方法](skills/frontend-design-workflow/references/patterns.md)，涵盖高密度表格、表单、详情、移动端和创意页面。小修复走短路径。

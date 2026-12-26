@@ -20,6 +20,12 @@ Count every field, date affordance, reset and conditional command. When they fit
 
 For a compact filter, a short field-specific hint in the empty date control can replace a repeated external caption. Keep a persistent accessible name, an understandable populated state, and a clear path back to the unfiltered state. In forms keep visible labels. Test empty, filled, reset, keyboard date input, a long selection and a collapsed phone filter with active criteria. After keyboard confirmation immediately press Reset. Check the control, results and route again after deferred blur handlers and network responses settle.
 
+## Small groups inside a larger layout
+
+Inspect the tightest **working container**. A picker inside a dialog may have half the width of the same list on the page. Check the first selectable row, full distinguishing text and the last action before scrolling. On narrow screens, try a stacked label/value layout or fewer fields with reachable details. A page can have no overflow while a short ID wraps into five lines. Keep complete values and test copy and selection.
+
+Read a small label with its control, for example a page size or a unit. Group and size them together before distributing remaining space across the toolbar. Check the gap with the shortest and longest value, including below the fold. For numeric columns compare the actual header and digits, since the boxes can align while the text does not. Preserve meaningful precision, units, missing values and zeros. Only suppress trailing zeros where the domain permits.
+
 ## Peer actions
 
 Match affordance, height, alignment, horizontal padding, typography, border and focus treatment for commands with equivalent emphasis. Use the right element for each behavior. An in-page dialog opener can be a button next to a real navigation link. A primary decision, destructive command or inline prose link may intentionally differ. Never infer hierarchy from the HTML tag.

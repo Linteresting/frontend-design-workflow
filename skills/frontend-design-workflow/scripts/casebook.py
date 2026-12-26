@@ -19,6 +19,10 @@ HINTS = {
     'C11': '对齐 卡片 网格 分割线 首屏下方 grid alignment card',
     'C12': '筛选 清空 换行 日期 占位 toolbar orphan date placeholder',
     'C13': '并列按钮 样式 操作 链接 同级 peer actions styling',
+    'C14': '分页 每页 距离 间距 分离 pagination gap',
+    'C15': '弹窗 窄列 断行 一字一行 编号 dialog fragmentation',
+    'C16': '新建 串单 残留 备注 旧值 隐藏 carryover stale defaults',
+    'C17': '首次 冷启动 延迟 跳转 关联记录 定时器 cold timing',
 }
 
 

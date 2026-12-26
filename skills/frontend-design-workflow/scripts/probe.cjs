@@ -107,6 +107,24 @@ async function measure(
           Object.entries(mapping).map(([key, q]) => [key, matches(q).map(fn)]),
         );
       const boxes = rows ? matches(rows).map(bounds) : [];
+      // Plain horizontal labels only. Count rows without returning any text.
+      function textLines(el) {
+        const range = document.createRange();
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const centers = [];
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          if (!node.textContent.trim() || !visible(node.parentElement))
+            continue;
+          range.selectNodeContents(node);
+          for (const r of range.getClientRects()) {
+            if (r.width && r.height) centers.push(r.top + r.height / 2);
+          }
+        }
+        centers.sort((a, b) => a - b);
+        return centers.filter((v, i) => i === 0 || v - centers[i - 1] > 1)
+          .length;
+      }
       const scroll = (el) => ({
         excessX: Math.max(0, el.scrollWidth - el.clientWidth),
         excessY: Math.max(0, el.scrollHeight - el.clientHeight),
@@ -123,7 +141,11 @@ async function measure(
             }
           : null,
         targets: groups(targets, target),
-        labels: groups(labels, (el) => ({ ...bounds(el), ...scroll(el) })),
+        labels: groups(labels, (el) => ({
+          ...bounds(el),
+          ...scroll(el),
+          lines: textLines(el),
+        })),
         containers: groups(containers, scroll),
       };
     },
@@ -134,7 +156,7 @@ async function measure(
 // Only use for actions expected to be usable in the current viewport.
 function inspect(
   metrics,
-  { required = Object.keys(metrics.targets), minRows = 0 } = {},
+  { required = Object.keys(metrics.targets), minRows = 0, maxLines = {} } = {},
 ) {
   const issues = [];
   if (metrics.document.excessX > 1) issues.push("document-overflow");
@@ -150,6 +172,20 @@ function inspect(
       if (item.disabled) issues.push("disabled:" + name);
       if (item.clippedX || item.clippedY) issues.push("clipped:" + name);
       if (item.hits < 5) issues.push("hit-test:" + name);
+    });
+  }
+  for (const [key, limit] of Object.entries(maxLines)) {
+    if (
+      !Object.hasOwn(metrics.labels, key) ||
+      !Number.isInteger(limit) ||
+      limit < 1
+    )
+      throw new TypeError(
+        "Expected a measured label and a positive line limit",
+      );
+    metrics.labels[key].forEach((item, i) => {
+      if (!item.lines || item.lines > limit)
+        issues.push("lines:" + key + "[" + i + "]");
     });
   }
   for (const [key, items] of Object.entries(metrics.labels)) {
@@ -307,6 +343,8 @@ async function layout(page, groups, { tolerance = 1 } = {}) {
       g.match.some((k) => !edges.includes(k) && k !== "appearance")
     )
       throw new TypeError("Provide a named group and valid match keys");
+    if (g.maxGap !== undefined && (!Number.isFinite(g.maxGap) || g.maxGap < 0))
+      throw new TypeError("Expected a nonnegative horizontal gap limit");
     if (g.count !== undefined && (!Number.isInteger(g.count) || g.count < 2))
       throw new TypeError("Expected at least two elements");
   }
@@ -350,6 +388,21 @@ async function layout(page, groups, { tolerance = 1 } = {}) {
             return;
           }
           const rects = members.map((n) => n.getBoundingClientRect());
+          if (group.maxGap !== undefined) {
+            const sorted = rects.slice().sort((a, b) => a.left - b.left);
+            row.gaps = sorted.slice(1).map((r, j) => {
+              const prev = sorted[j];
+              const gap = r.left - prev.right;
+              const separate = r.top >= prev.bottom || r.bottom <= prev.top;
+              if (
+                separate ||
+                gap < -tolerance ||
+                gap > group.maxGap + tolerance
+              )
+                issues.push("gap:" + key + "[" + j + "]");
+              return Math.round(gap * 100) / 100;
+            });
+          }
           for (const field of group.match) {
             if (field === "appearance") {
               const computed = members.map((el) => getComputedStyle(el));

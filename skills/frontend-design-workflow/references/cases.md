@@ -17,6 +17,10 @@ Start with the symptom. Reuse a test when its failure mechanism matches. Keep pr
 | C11 | Neighboring dashboard cards drift vertically below the fold | Use shared row tracks and aligned heading separators. Test unequal content lengths | Do not force independent timelines or stacked phone cards to equal heights |
 | C12 | Date and reset wrap alone despite spare space | Plan field widths from the container, use a named date filter and collapse or rebalance as a group | Keep persistent labels in data entry. Test populated filters and clear |
 | C13 | A button and plain link look unrelated within one action group | Preserve semantics and align comparable commands visually | Deliberate primary, destructive and disabled states need distinct treatment |
+| C14 | A small label appears to belong to a different control | Size the pair to its contents and wrap the unit together. Check their gap and vertical centers | Let independent toolbar groups spread apart. Test the longest real option |
+| C15 | A dialog fits but a name or identifier breaks into tiny fragments | Reflow detail columns at the panel width. Check the rendered line count for the same short value | Allow longer prose and intentional wrapping. Read the result at increased text size |
+| C16 | New appears blank yet silently carries over a previous record | Compare a fresh creation with creation after inspection. Check defaults and a local mock payload including hidden fields | Preserve explicit duplication and a deliberate return to the same draft |
+| C17 | First visit loses a record or late details replace a newer selection | Keep the requested key until the destination is ready. Delay loading in a fresh session and assert the final identity | Try a warm route, reverse response order and leaving early. A delayed request must not steal focus |
 
 ## Learning loop
 

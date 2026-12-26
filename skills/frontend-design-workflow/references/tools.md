@@ -75,3 +75,19 @@ assert.deepEqual(report.issues, [])
 Supported comparisons are top, bottom, left, right, centerY, width, height and appearance. Appearance flags differences in the rendered controls' border, color, padding, corner, shadow and typography properties. Treat these as review candidates. Do not assert matching appearance on intentionally different command levels or hover states. A wrapped toolbar can have its own alignment groups.
 
 For a visible split pane, activate the ordinary row with the existing test runner. Read the selected row key, inspector key and Open destination independently. Check `checkSelection({expected,selected,preview,open,stayed})` returns an empty array. Set stayed from observed list continuity, not a fixed success flag. Then actually open the record and verify its identity. On a narrow screen with no pane, test the alternate interaction separately.
+
+## Check a compact pair and a narrow value
+
+```js
+const pager = await layout(page, [{
+  name: 'size', within: 'footer', selector: 'label, select',
+  count: 2, match: ['centerY'], maxGap: 12
+}])
+const panel = await measure(page, { labels: { code: '.picker .short-code' } })
+assert.deepEqual(pager.issues, [])
+assert.deepEqual(inspect(panel, { maxLines: { code: 2 } }), [])
+```
+
+Choose limits from the actual design and fixture. For horizontal groups, `maxGap` checks adjacent boxes in visual order, reporting a gap issue for excessive spacing, overlap or separate rows. The layout tolerance applies. Inspect the returned `gaps` in CSS pixels. Select the actual label and control, since a stretched wrapper can conceal a gap.
+
+For plain horizontal text, `lines` estimates the number of lines from text range centers. An explicit `maxLines` limit flags empty or overlong samples. Use a known short value. Mixed font sizes, vertical writing, ellipsis, pseudo-elements and rich text need visual inspection. Never truncate a value to satisfy the check.

@@ -8,6 +8,11 @@
 - For editing, try canceled navigation, late response, duplicate submission protection and retry. Inspect drafts, IME input, Tab order, Escape and pointer targets. For a modal, ensure focus remains usable when it closes.
 - Check selected meaning without color, actual contrast, text zoom, reduced motion and dynamic transitions separately from stable captures. Respect platform-specific exceptions for genuinely two-dimensional content. Automated checks alone cannot certify accessibility.
 
+## Repeat in a different order
+
+- For a related-record link, compare a fresh session with a warm route. Delay the destination module or data and check the final visible key after readiness. Switch from A to B and resolve A last. While B loads, check that A’s actions cannot be mistaken for B’s. Verify that the heading, related data and next action all belong to B. Repeat after leaving early. A fixed timeout can lose the intent or reopen a dismissed view.
+- For a new record, compare a clean start with opening an existing record, closing it and choosing New. Inspect both visible defaults and a mocked request, including hidden fields. Resetting the visible form can leave stale component state or updated hidden defaults. Preserve intentional copying and same-draft recovery. Keep this test off live submission paths.
+
 ## Inspect and measure
 
 Follow [refinement](polish.md). Use matching browser, data, theme, fonts, scroll and viewport. Wait for application readiness and fonts. Capture a typical laptop, narrow target and actual breakpoint neighbors. For wide tools, test at least one intermediate width where fixed columns and the sidebar compete. Look inside the nearest clipping container even if the document fits.
