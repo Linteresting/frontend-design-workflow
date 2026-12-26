@@ -23,6 +23,9 @@ HINTS = {
     'C15': '弹窗 窄列 断行 一字一行 编号 dialog fragmentation',
     'C16': '新建 串单 残留 备注 旧值 隐藏 carryover stale defaults',
     'C17': '首次 冷启动 延迟 跳转 关联记录 定时器 cold timing',
+    'C18': '信息冗余 重复说明 视觉层级 首屏 hierarchy redundancy',
+    'C19': '连续核对 操作次数 效率 上一条 下一条 journey effort',
+    'C20': '可办理 资格 状态计数 条件一致 eligibility readiness',
 }
 
 

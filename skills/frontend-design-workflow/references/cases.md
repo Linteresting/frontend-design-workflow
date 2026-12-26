@@ -21,6 +21,9 @@ Start with the symptom. Reuse a test when its failure mechanism matches. Keep pr
 | C15 | A dialog fits but a name or identifier breaks into tiny fragments | Reflow detail columns at the panel width. Check the rendered line count for the same short value | Allow longer prose and intentional wrapping. Read the result at increased text size |
 | C16 | New appears blank yet silently carries over a previous record | Compare a fresh creation with creation after inspection. Check defaults and a local mock payload including hidden fields | Preserve explicit duplication and a deliberate return to the same draft |
 | C17 | First visit loses a record or late details replace a newer selection | Keep the requested key until the destination is ready. Delay loading in a fresh session and assert the final identity | Try a warm route, reverse response order and leaving early. A delayed request must not steal focus |
+| C18 | Repeated instructions push the first decision below the fold | State the shared rule once. Keep each specific blocker, unique clue and next action in the row | Retain local cautions at consequential actions. A denser row fails if two records become indistinguishable |
+| C19 | Users must close and rediscover each adjacent record | Compare a continuous inspection path with the old one, including crossing a page and returning focus | Fewer actions with different destinations or a missing required review fail the comparison |
+| C20 | A ready count disagrees with which records actually allow the action | Apply current scope first and reuse the command predicate. Compare eligible keys with visible commands | An existing draft may allow Resume but not Create. Test a partial match and equal-sized swaps |
 
 ## Learning loop
 

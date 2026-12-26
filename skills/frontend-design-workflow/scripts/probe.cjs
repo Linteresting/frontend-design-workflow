@@ -442,3 +442,44 @@ function checkSelection({ expected, selected, preview, open, stayed }) {
 }
 module.exports.layout = layout;
 module.exports.checkSelection = checkSelection;
+
+// Compare observed steps only after checking the same task and required decisions.
+// Keys are caller-supplied stable, opaque identifiers. Do not pass customer text.
+function compareJourney(before, after, { required = [] } = {}) {
+  const strings = (xs) =>
+    Array.isArray(xs) && xs.every((v) => typeof v === "string" && v.trim());
+  if (!strings(required))
+    throw new TypeError("Expected required decision keys");
+  for (const run of [before, after]) {
+    if (
+      !run ||
+      !strings([run.start, run.finish]) ||
+      !strings(run.visits) ||
+      !run.visits.length ||
+      !strings(run.actions) ||
+      !run.actions.length ||
+      !strings(run.decisions ?? [])
+    )
+      throw new TypeError(
+        "Expected a start, finish and nonempty visit and action lists",
+      );
+  }
+  const issues = [];
+  if (before.start !== after.start) issues.push("start");
+  if (before.finish !== after.finish) issues.push("finish");
+  if (JSON.stringify(before.visits) !== JSON.stringify(after.visits))
+    issues.push("visit-order");
+  for (const [name, run] of [
+    ["before", before],
+    ["after", after],
+  ]) {
+    let at = 0;
+    for (const step of run.decisions ?? []) if (step === required[at]) at++;
+    if (at !== required.length) issues.push("required:" + name);
+  }
+  return {
+    issues,
+    saved: issues.length ? null : before.actions.length - after.actions.length,
+  };
+}
+module.exports.compareJourney = compareJourney;

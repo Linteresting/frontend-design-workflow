@@ -8,6 +8,8 @@
 - For editing, try canceled navigation, late response, duplicate submission protection and retry. Inspect drafts, IME input, Tab order, Escape and pointer targets. For a modal, ensure focus remains usable when it closes.
 - Check selected meaning without color, actual contrast, text zoom, reduced motion and dynamic transitions separately from stable captures. Respect platform-specific exceptions for genuinely two-dimensional content. Automated checks alone cannot certify accessibility.
 
+For repeated work compare [information hierarchy and task effort](efficiency.md). Verify the same records and required decisions before reporting fewer actions.
+
 ## Repeat in a different order
 
 - For a related-record link, compare a fresh session with a warm route. Delay the destination module or data and check the final visible key after readiness. Switch from A to B and resolve A last. While B loads, check that A’s actions cannot be mistaken for B’s. Verify that the heading, related data and next action all belong to B. Repeat after leaving early. A fixed timeout can lose the intent or reopen a dismissed view.

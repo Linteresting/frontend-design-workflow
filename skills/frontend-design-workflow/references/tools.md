@@ -91,3 +91,16 @@ assert.deepEqual(inspect(panel, { maxLines: { code: 2 } }), [])
 Choose limits from the actual design and fixture. For horizontal groups, `maxGap` checks adjacent boxes in visual order, reporting a gap issue for excessive spacing, overlap or separate rows. The layout tolerance applies. Inspect the returned `gaps` in CSS pixels. Select the actual label and control, since a stretched wrapper can conceal a gap.
 
 For plain horizontal text, `lines` estimates the number of lines from text range centers. An explicit `maxLines` limit flags empty or overlong samples. Use a known short value. Mixed font sizes, vertical writing, ellipsis, pseudo-elements and rich text need visual inspection. Never truncate a value to satisfy the check.
+
+## Compare a repeated task
+
+Record each activation as it happens. Read the destination key from the rendered object after each transition. Include a decision key only when its outcome was observed. Supply the same known starting scope and observed terminal state in each record.
+
+```js
+const {compareJourney} = require(process.env.SKILL_DIR + '/scripts/probe.cjs')
+const result = compareJourney(before, after, {required:['verify']})
+assert.deepEqual(result.issues, [])
+console.log(result.saved)
+```
+
+Each run has string fields `start` and `finish`, nonempty string arrays `visits` and `actions`, and an optional `decisions` array. The helper checks exact visit order including repeats. Required decisions must occur in order in both runs. It returns the difference in action counts, or null on a mismatch. A negative difference means extra actions. It cannot validate the caller's observations, infer omitted controls or measure user satisfaction. Use `compare` separately for list membership and return position.

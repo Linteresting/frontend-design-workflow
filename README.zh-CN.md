@@ -4,13 +4,12 @@
 
 [English](README.md) · [查看完整指令](skills/frontend-design-workflow/SKILL.md) · [测试方法](evals/README.md)
 
-**v0.2.2** · [验证记录与边界](evals/v0.2.2.md) · [离线样板](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [上一版](evals/v0.1.0.md)
+**v0.2.3** · [验证记录与边界](evals/v0.2.3.md) · [离线样板](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [上一版](evals/v0.1.0.md)
 
 ## 这版增加了什么
 
-- [交互与布局检查](skills/frontend-design-workflow/references/contracts.md)增加了弹窗内的选择器和分页控件。可选探针能测相邻控件的间距和短文本的实际行数。
-- [复验流程](skills/frontend-design-workflow/references/review.md)对比首次和再次进入，检查关联记录是否打开，以及查看旧记录后新建时是否夹带旧值。
-
+- 新增[信息层级与操作效率检查](skills/frontend-design-workflow/references/efficiency.md)。把共用说明提到列表外，逐条保留身份、异常和行动依据。
+- 比较连续核对所需的操作次数，检查访问顺序和必要确认。按可办事项筛选时，用实际可操作的记录核对计数。
 - 明确区分亲自操作、看过截图、读过说明和本地材料。根据同一批内容比较两种真正不同的结构，并保留弃选理由。
 - 收录 [11 类页面方法](skills/frontend-design-workflow/references/patterns.md)，涵盖高密度表格、表单、详情、移动端和创意页面。小修复走短路径。
 - [本地工具](skills/frontend-design-workflow/references/tools.md)支持灰阶、对齐网格、原尺寸和放大检查。浏览器探针检查容器、点击命中、筛选范围以及从详情返回时的列表位置和焦点。

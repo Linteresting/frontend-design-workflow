@@ -4,11 +4,11 @@
 
 [简体中文](README.zh-CN.md) · [Read the skill](skills/frontend-design-workflow/SKILL.md) · [Evaluation protocol](evals/README.md)
 
-**v0.2.2** · [Validation and limits](evals/v0.2.2.md) · [Offline example board](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [Previous pilot](evals/v0.1.0.md)
+**v0.2.3** · [Validation and limits](evals/v0.2.3.md) · [Offline example board](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [Previous pilot](evals/v0.1.0.md)
 
 ### New in this version
 
-[Layout checks](skills/frontend-design-workflow/references/contracts.md) now reach into embedded pickers and compact page controls. Optional browser probes measure gaps and text lines. [Review paths](skills/frontend-design-workflow/references/review.md) test a cold visit and creation after inspecting another record.
+[Review repeated tasks](skills/frontend-design-workflow/references/efficiency.md) by identifying redundant instructions, checking what fits before scrolling and comparing the actual sequence of records and decisions. Verify which items a person can act on after applying their filters.
 
 Study real screens with traceable observations. Compare structurally different samples with the same content. Choose from [11 page patterns](skills/frontend-design-workflow/references/patterns.md) and verify the weakest state.
 
