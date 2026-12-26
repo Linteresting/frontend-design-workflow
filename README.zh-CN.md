@@ -4,11 +4,17 @@
 
 [English](README.md) · [查看完整指令](skills/frontend-design-workflow/SKILL.md) · [测试方法](evals/README.md)
 
-**v0.2.3** · [验证记录与边界](evals/v0.2.3.md) · [离线样板](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [上一版](evals/v0.1.0.md)
+**v0.2.4** · [验证记录与边界](evals/v0.2.4.md) · [离线样板](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [上一版](evals/v0.1.0.md)
 
 ## 这版增加了什么
 
-- 新增[信息层级与操作效率检查](skills/frontend-design-workflow/references/efficiency.md)。把共用说明提到列表外，逐条保留身份、异常和行动依据。
+- 新增[状态保留与恢复方法](skills/frontend-design-workflow/references/recovery.md)。并发编辑要测到第二次保存并重新读取，取消后还要换动作核对请求和下一位使用者看到的内容。
+- 核对导出文件的实际范围、子项命中的原因、快捷入口和浏览器返回。检查侧栏展开时行尾操作是否完整可见、翻页后的键盘焦点，以及页面脚本加载失败后的恢复。
+- [经验库](skills/frontend-design-workflow/references/cases.md)新增 7 类案例，共 27 类。可选的并发检查只比较调用方提供的字段快照，不连接业务系统。
+
+## 工作流能力
+
+- 使用[信息层级与操作效率检查](skills/frontend-design-workflow/references/efficiency.md)。把共用说明提到列表外，逐条保留身份、异常和行动依据。
 - 比较连续核对所需的操作次数，检查访问顺序和必要确认。按可办事项筛选时，用实际可操作的记录核对计数。
 - 明确区分亲自操作、看过截图、读过说明和本地材料。根据同一批内容比较两种真正不同的结构，并保留弃选理由。
 - 收录 [11 类页面方法](skills/frontend-design-workflow/references/patterns.md)，涵盖高密度表格、表单、详情、移动端和创意页面。小修复走短路径。

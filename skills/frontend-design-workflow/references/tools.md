@@ -104,3 +104,24 @@ console.log(result.saved)
 ```
 
 Each run has string fields `start` and `finish`, nonempty string arrays `visits` and `actions`, and an optional `decisions` array. The helper checks exact visit order including repeats. Required decisions must occur in order in both runs. It returns the difference in action counts, or null on a mismatch. A negative difference means extra actions. It cannot validate the caller's observations, infer omitted controls or measure user satisfaction. Use `compare` separately for list membership and return position.
+
+## Check a saved merge
+
+For an editor supporting concurrent changes, collect a **small projection** of the same test record at four points. Use the original snapshot, local input before recovery, latest independently observed version and a fresh read after the second save. Use synthetic field aliases and canonical values from the same layer. Keep blank, zero, false and missing distinct. Map a missing value to an explicit sentinel such as null when the domain distinguishes it from those values. For exact decimals use strings throughout.
+
+```js
+const { checkConcurrentEdit } = require(process.env.SKILL_DIR + '/scripts/probe.cjs')
+// Fictional example of two overlapping edits to a workshop listing.
+const issues = checkConcurrentEdit({
+  base:   { seats: 8, room: 'East', note: '' },
+  mine:   { seats: 8, room: 'West', note: 'Ramp' },
+  latest: { seats: 6, room: 'North', note: '' },
+  saved:  { seats: 8, room: 'North', note: 'Ramp' },
+  choices: { room: 'latest' }
+})
+// ['remote-lost:seats']
+```
+
+Use the same nonempty set of string, boolean, finite number or null fields in all four maps. Track row fields by stable item alias, never array offset. The optional choices map records observed explicit decisions for competing edits, with values `mine` or `latest`. Leave it empty to expose unresolved conflicts. Output contains issue codes and field aliases. It never submits or chooses anything.
+
+An empty result only means the sampled values agree. Check record identity, authorization, revision enforcement, blocking while unresolved, deletion, unit conversions and recomputed totals separately. For a reload-only editor, test the documented discard or copy path instead. See [recovery checks](recovery.md).

@@ -12,6 +12,8 @@ For repeated work compare [information hierarchy and task effort](efficiency.md)
 
 ## Repeat in a different order
 
+For [state and recovery checks](recovery.md), try the same action in two editors and two different actions on the same record. Compare what the user saw with the saved result after recovery. Verify the downloaded scope, explicit return and keyboard dismissal where applicable.
+
 - For a related-record link, compare a fresh session with a warm route. Delay the destination module or data and check the final visible key after readiness. Switch from A to B and resolve A last. While B loads, check that A’s actions cannot be mistaken for B’s. Verify that the heading, related data and next action all belong to B. Repeat after leaving early. A fixed timeout can lose the intent or reopen a dismissed view.
 - For a new record, compare a clean start with opening an existing record, closing it and choosing New. Inspect both visible defaults and a mocked request, including hidden fields. Resetting the visible form can leave stale component state or updated hidden defaults. Preserve intentional copying and same-draft recovery. Keep this test off live submission paths.
 

@@ -6,9 +6,9 @@ import re
 
 FIELDS = ('id', 'symptom', 'intervention', 'control')
 HINTS = {
-    'C01': '表格 遮挡 操作列 裁切 横向滚动 clipping table',
+    'C01': '表格 遮挡 操作列 裁切 横向滚动 中间宽度 响应式 操作可见性 侧栏 clipping table',
     'C02': '筛选 范围 数量 穿透 统计 drill-down filter count',
-    'C03': '返回 焦点 加载更多 恢复 滚动 backup scroll restore',
+    'C03': '返回 焦点 加载更多 恢复 滚动 列表返回 快捷入口 恢复上下文 backup scroll restore resume',
     'C04': '手机 密度 长名称 移动端 截断 中文 mobile density',
     'C05': '图表 缺测 单位 零值 单位缺失 charts zero',
     'C06': '表单 草稿 重试 冲突 保存 draft form conflict',
@@ -26,6 +26,13 @@ HINTS = {
     'C18': '信息冗余 重复说明 视觉层级 首屏 hierarchy redundancy',
     'C19': '连续核对 操作次数 效率 上一条 下一条 journey effort',
     'C20': '可办理 资格 状态计数 条件一致 eligibility readiness',
+    'C21': '并发冲突 并发覆盖 双窗口 三方合并 版本 回写 concurrent overwrite merge',
+    'C22': '表单状态隔离 取消 串备注 跨操作 取消残留 隐藏字段 cancel isolation',
+    'C23': '导出 筛选未生效 批量 范围不符 export filter pending',
+    'C24': '抽屉 误关 关闭确认 丢失修改 未保存 escape discard drawer',
+    'C25': '子项命中 交期 筛选摘要 匹配依据 child match summary',
+    'C26': '弱网 加载失败 懒加载 重试 旧操作 脚本中断 lazy module failure',
+    'C27': '分页失焦 焦点丢失 翻页 禁用 关闭失效 keyboard escape focus disabled',
 }
 
 

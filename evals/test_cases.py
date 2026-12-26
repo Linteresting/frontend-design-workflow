@@ -12,7 +12,7 @@ from casebook import bundled, project, search
 class Cases(unittest.TestCase):
     def test_map(self):
         cases = bundled()
-        self.assertEqual(len(cases), 20)
+        self.assertEqual(len(cases), 27)
         for query, key in [('返回 焦点', 'C03'), ('scope filter', 'C02'),
                            ('操作列 裁切', 'C01'), ('重复 绑定', 'C09'),
                            ('双栏 预览','C10'), ('卡片 对齐','C11'),
@@ -20,7 +20,11 @@ class Cases(unittest.TestCase):
                            ('分页 间距', 'C14'), ('弹窗 一字一行', 'C15'),
                            ('新建 残留', 'C16'), ('首次 延迟', 'C17'),
                            ('信息冗余 层级', 'C18'), ('连续核对 效率', 'C19'),
-                           ('可办理 资格', 'C20')]:
+                           ('可办理 资格', 'C20'), ('并发冲突 回写', 'C21'),
+                           ('表单状态隔离 串备注', 'C22'), ('导出 筛选未生效', 'C23'),
+                           ('抽屉 未保存', 'C24'), ('子项命中 交期', 'C25'),
+                           ('弱网 懒加载', 'C26'), ('分页失焦 禁用', 'C27'),
+                           ('响应式 操作可见性', 'C01'), ('列表返回 快捷入口', 'C03')]:
             self.assertEqual(search(cases, query)[0]['id'], key)
         self.assertEqual(search(cases, 'unknown-quux'), [])
 

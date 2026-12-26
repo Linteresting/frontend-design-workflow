@@ -1,9 +1,9 @@
 ---
 name: frontend-design-workflow
-description: Research, design, build and critique web UI. Use for new pages, redesigns, visual QA, responsive repairs, dense work queues and Chinese interfaces. Includes 前端设计、界面开发、视觉走查、按稿还原、移动端适配. Skip backend-only tasks.
+description: Research, design, build and critique web UI. Use for new pages, redesigns, visual QA, responsive repairs, dense work queues, draft recovery, filter and return behavior, and Chinese interfaces. Includes 前端设计、界面开发、视觉走查、按稿还原、移动端适配. Skip backend-only tasks.
 license: MIT
 metadata:
-  version: "0.2.3"
+  version: "0.2.4"
   author: Linteresting
 ---
 
@@ -16,10 +16,12 @@ Work in the user's language. Preserve product meaning, permissions, real behavio
 | Request | Path and stopping point |
 |---|---|
 | Critique or plan only | Inspect permitted evidence, rank issues or propose directions, then stop. No edits, reports on disk, installs or submissions without a request. |
-| Local repair | Reproduce at the failing width, trace the cause, fix minimally and retest nearby and unaffected views. Skip research and redesign. |
+| Local repair | Reproduce the failing state and width, trace the cause, fix minimally and retest nearby and unaffected views. Skip research and redesign. |
 | Approved design | Use its exact state and scale. Read [existing UI](references/existing-ui.md). Match and compare before improvising. |
 | Extend a product | Reuse the nearest good sibling. Find its real theme, components, states and documented decisions. Test a neighboring surface. |
 | New product or broad redesign | Use the full design loop below. Revisit a decision if the rendered evidence contradicts it. |
+
+For edits, exports or multistep navigation, define [what survives each transition](references/recovery.md) before implementation. Check the second save after conflict, the next action after cancel and the alternate way back where relevant.
 
 For unrelated work leave this workflow aside. Only ask about consequential ambiguity the project evidence cannot resolve.
 

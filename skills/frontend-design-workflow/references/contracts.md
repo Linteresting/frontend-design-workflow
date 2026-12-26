@@ -30,4 +30,4 @@ Read a small label with its control, for example a page size or a unit. Group an
 
 Match affordance, height, alignment, horizontal padding, typography, border and focus treatment for commands with equivalent emphasis. Use the right element for each behavior. An in-page dialog opener can be a button next to a real navigation link. A primary decision, destructive command or inline prose link may intentionally differ. Never infer hierarchy from the HTML tag.
 
-For repeatable checks use the [optional probes](tools.md). Follow one example through selection, inspection, open, close, filter and reset. Inspect siblings sharing the same component. Record an intentional exception with the reason and the user-visible result.
+For actions inside tables or panels, [test the visible control before scrolling, then the actual result](recovery.md#action-visibility-and-loading). For repeatable checks use the [optional probes](tools.md). Follow one example through selection, inspection, open, close, filter and reset. Inspect siblings sharing the same component. Record an intentional exception with the reason and the user-visible result.

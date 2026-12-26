@@ -4,9 +4,15 @@
 
 [简体中文](README.zh-CN.md) · [Read the skill](skills/frontend-design-workflow/SKILL.md) · [Evaluation protocol](evals/README.md)
 
-**v0.2.3** · [Validation and limits](evals/v0.2.3.md) · [Offline example board](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [Previous pilot](evals/v0.1.0.md)
+**v0.2.4** · [Validation and limits](evals/v0.2.4.md) · [Offline example board](https://github.com/Linteresting/frontend-design-workflow/releases/download/v0.2.0/design-study.html) · [Previous pilot](evals/v0.1.0.md)
 
 ### New in this version
+
+[Design and test recovery](skills/frontend-design-workflow/references/recovery.md). Reopen a form for a different action, follow a conflict through the second save, and check the file an export actually produced. Test alternate return paths, controls behind a rail, keyboard focus at page boundaries and failed page loads.
+
+The [27 searchable cases](skills/frontend-design-workflow/references/cases.md) include seven new failure patterns. The optional concurrent edit check compares selected values from four synthetic snapshots, without touching an application.
+
+### Other capabilities
 
 [Review repeated tasks](skills/frontend-design-workflow/references/efficiency.md) by identifying redundant instructions, checking what fits before scrolling and comparing the actual sequence of records and decisions. Verify which items a person can act on after applying their filters.
 

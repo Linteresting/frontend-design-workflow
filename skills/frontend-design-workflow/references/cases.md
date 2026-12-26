@@ -4,9 +4,9 @@ Start with the symptom. Reuse a test when its failure mechanism matches. Keep pr
 
 | ID | Symptom | Intervention to test | Disproof or control |
 |---|---|---|---|
-| C01 | Page fits but a right-edge action is unreachable | Test the button's actual hit area inside clipped ancestors at intermediate widths. Compress or disclose secondary fields | A deliberate scrolling matrix may need two dimensions. Test its explicit affordance and keyboard path |
+| C01 | Page fits but a right-edge action is unreachable | Measure the button inside clipping ancestors before focus or automation scrolls it into view. Vary sidebar and container width. Compress or disclose secondary fields | A deliberate scrolling matrix may need two dimensions. Test its explicit affordance and keyboard path |
 | C02 | A filtered summary opens a larger population | Pass active scope into the destination and compare stable IDs, not just counts | Two sets with equal counts but different members must fail |
-| C03 | Returning from the tenth item resets a list to its first six | Persist loaded range, anchor, filters and focus in scoped navigation state | Verify both return paths. For a removed record choose a labeled fallback and report it |
+| C03 | Returning from the tenth item resets a list to its first six | Persist loaded range, anchor, filters and focus in scoped navigation state | Try quick resume, related views, visible return and browser Back. A fresh link has no prior selection |
 | C04 | Phone cards fit but each consumes a screen | Preserve the distinguishing field and one primary action, disclose secondary information | Verify identity with a shared prefix and recover each hidden field |
 | C05 | Missing data looks like zero | Express the unknown explicitly and break the plot where there was no sample | Check a real zero beside a missing value, then change units |
 | C06 | An edit vanishes after retry | Keep the current draft independent of the last successful request | Delay a response until the next edit, then simulate a conflict |
@@ -24,6 +24,15 @@ Start with the symptom. Reuse a test when its failure mechanism matches. Keep pr
 | C18 | Repeated instructions push the first decision below the fold | State the shared rule once. Keep each specific blocker, unique clue and next action in the row | Retain local cautions at consequential actions. A denser row fails if two records become indistinguishable |
 | C19 | Users must close and rediscover each adjacent record | Compare a continuous inspection path with the old one, including crossing a page and returning focus | Fewer actions with different destinations or a missing required review fail the comparison |
 | C20 | A ready count disagrees with which records actually allow the action | Apply current scope first and reuse the command predicate. Compare eligible keys with visible commands | An existing draft may allow Resume but not Create. Test a partial match and equal-sized swaps |
+| C21 | Resolving a conflict silently reverts a different field | Compare original, mine, latest and a fresh read after the second save. Match stable line keys and require a choice for competing edits | An exclusive editor may block stale writers. Test equal changes, deleted lines and an intervening third save |
+| C22 | A canceled reason appears on another action for the same record | Scope temporary values by operation and editor. Verify the next request and downstream view | Retain data on a failed attempt of the same action. Explicitly copied defaults can be intentional |
+| C23 | An export follows an older filter while the input shows the new one | Apply the pending filter or explain why the action is unavailable. Compare file keys, scope and schema | Export all can differ from the visible page. Use equal-sized but distinct samples and test during refresh |
+| C24 | Escape drops an unfinished drawer edit | Guard each local dismissal as well as navigation. Keep input and focus when continuing | Allow immediate clean dismissal. Verify a deliberate discard followed by reopen |
+| C25 | A correct search result appears unrelated to the query | Show which child matched the active filter beside the normal summary | Match a later child and clear the condition. The ordinary summary should return |
+| C26 | A slow or failed screen leaves old actions live or exposes a framework error | Hold and fail a cold module load separately from its data request. Check pending actions, localized recovery and destination | A warm cache may hide the fault. Recheck uncertain writes before retrying |
+| C27 | A disabled pager leaves keyboard focus outside a panel | Focus a surviving in-panel element when paging, then test dismissal and focus return | Compare first open with the last and first page. An open inner picker may dismiss before the outer panel |
+
+See [recovery checks](recovery.md) for cross-action, return and concurrent editing examples.
 
 ## Learning loop
 

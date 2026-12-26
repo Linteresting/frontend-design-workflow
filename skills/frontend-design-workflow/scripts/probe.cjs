@@ -483,3 +483,74 @@ function compareJourney(before, after, { required = [] } = {}) {
   };
 }
 module.exports.compareJourney = compareJourney;
+
+// Compare a small, caller-selected set of editable scalar fields on one record.
+// Do not read form values, infer intent from the saved result or perform writes.
+function checkConcurrentEdit({ base, mine, latest, saved, choices = {} }) {
+  const flat = (row) =>
+    row !== null &&
+    typeof row === "object" &&
+    [null, Object.prototype].includes(Object.getPrototypeOf(row));
+  const samples = [base, mine, latest, saved];
+  if (!samples.every(flat) || !flat(choices))
+    throw new TypeError("Expected four field maps and optional decisions");
+  const fields = Object.keys(base);
+  if (
+    fields.length === 0 ||
+    samples.some(
+      (row) =>
+        Object.keys(row).length !== fields.length ||
+        fields.some((key) => {
+          const value = row[key];
+          return (
+            !key.trim() ||
+            !Object.hasOwn(row, key) ||
+            !(
+              value === null ||
+              ["string", "boolean"].includes(typeof value) ||
+              Number.isFinite(value)
+            )
+          );
+        }),
+    )
+  )
+    throw new TypeError(
+      "Use identical nonempty scalar fields, with stable aliases",
+    );
+  if (
+    Object.entries(choices).some(
+      ([key, side]) =>
+        !fields.includes(key) || !["mine", "latest"].includes(side),
+    )
+  )
+    throw new TypeError(
+      "Each decision needs a sampled field and mine or latest",
+    );
+
+  const issues = [];
+  for (const key of fields) {
+    const changedHere = mine[key] !== base[key];
+    const changedThere = latest[key] !== base[key];
+    const collision = changedHere && changedThere && mine[key] !== latest[key];
+    if (collision && !Object.hasOwn(choices, key)) {
+      issues.push("unresolved:" + key);
+      continue;
+    }
+    if (!collision && Object.hasOwn(choices, key))
+      issues.push("unexpected-choice:" + key);
+    const keepLocal = collision ? choices[key] === "mine" : changedHere;
+    const expected = keepLocal ? mine[key] : latest[key];
+    if (saved[key] === expected) continue;
+    const reason = collision
+      ? "decision-lost:"
+      : keepLocal
+        ? "local-lost:"
+        : changedThere
+          ? "remote-lost:"
+          : "unexpected-change:";
+    issues.push(reason + key);
+  }
+  return issues;
+}
+
+module.exports.checkConcurrentEdit = checkConcurrentEdit;
