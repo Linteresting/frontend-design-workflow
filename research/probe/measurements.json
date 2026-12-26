@@ -1,0 +1,97 @@
+{
+  "browser": "147.0.7727.15",
+  "playwright": "1.66.1",
+  "platform": "linux",
+  "rows": [
+    {
+      "mode": "ellipsis",
+      "width": 320,
+      "distinctButtons": 1,
+      "overflow": 0,
+      "clipped": 2,
+      "listHeight": 256,
+      "correct": true,
+      "restored": true
+    },
+    {
+      "mode": "ellipsis",
+      "width": 390,
+      "distinctButtons": 1,
+      "overflow": 0,
+      "clipped": 2,
+      "listHeight": 256,
+      "correct": true,
+      "restored": true
+    },
+    {
+      "mode": "ellipsis",
+      "width": 768,
+      "distinctButtons": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "listHeight": 256,
+      "correct": true,
+      "restored": true
+    },
+    {
+      "mode": "wrap",
+      "width": 320,
+      "distinctButtons": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "listHeight": 275,
+      "correct": true,
+      "restored": true
+    },
+    {
+      "mode": "wrap",
+      "width": 390,
+      "distinctButtons": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "listHeight": 275,
+      "correct": true,
+      "restored": true
+    },
+    {
+      "mode": "wrap",
+      "width": 768,
+      "distinctButtons": 1,
+      "overflow": 0,
+      "clipped": 0,
+      "listHeight": 256,
+      "correct": true,
+      "restored": true
+    },
+    {
+      "mode": "branch",
+      "width": 320,
+      "distinctButtons": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "listHeight": 283,
+      "correct": true,
+      "restored": true
+    },
+    {
+      "mode": "branch",
+      "width": 390,
+      "distinctButtons": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "listHeight": 244,
+      "correct": true,
+      "restored": true
+    },
+    {
+      "mode": "branch",
+      "width": 768,
+      "distinctButtons": 2,
+      "overflow": 0,
+      "clipped": 0,
+      "listHeight": 244,
+      "correct": true,
+      "restored": true
+    }
+  ]
+}

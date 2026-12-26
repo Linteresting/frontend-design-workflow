@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Design Workflow"
+  short_description: "Design, build and review a usable first UI release"
+  default_prompt: "Use $frontend-design-workflow to design or improve this interface around its main task and verify the result."

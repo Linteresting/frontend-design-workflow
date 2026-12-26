@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>采购跟进 · 合成样例</title>
+<script>const mode=location.hash.slice(1);if(['wrap','branch'].includes(mode))document.documentElement.className=mode</script>
+<style>
+*{box-sizing:border-box}
+body{font:15px/1.5 "WenQuanYi Zen Hei",sans-serif;background:#f1f4f6;color:#182939;margin:0}
+main{max-width:650px;margin:0 auto;padding:22px 20px}
+header,.top,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin:0 0 16px;font-size:22px;font-weight:bold}
+small{font:13px/1.5 sans-serif;color:#536779}
+article{background:white;border:1px solid #d6e0e6;padding:17px 16px;border-radius:12px;margin:10px 0}
+.name{min-width:0;margin:0;font-size:16px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+button{background:#164e56;color:white;padding:8px 14px;flex:none;border:0;border-radius:7px;font:inherit}
+.meta{margin-top:16px;border-top:1px solid #e3e9ed;padding-top:12px;font-size:14px}
+em{font-style:normal;font-size:13px;color:#a23719}
+strong{font:600 16px sans-serif}
+.wrap .name,.branch .name{white-space:normal;overflow-wrap:anywhere}
+.wrap .top,.branch .top{align-items:flex-start}
+.branch .name span{display:block;font-size:13px;font-weight:normal;color:#465869;margin-top:3px}
+.branch .meta{margin-top:10px;padding-top:10px}
+.branch article{padding-block:14px}
+dialog{border:0;border-radius:12px;width:min(80%,360px);color:#182939}
+dialog::backdrop{background:#10253477}
+</style>
+<main>
+<header>采购跟进<small>待核对 2 笔</small></header>
+<section></section>
+<dialog><h2>核对供应商</h2><p></p><form method="dialog"><button>返回</button></form></dialog>
+</main>
+<script>
+const dialog=document.querySelector('dialog')
+for(const [suffix,id,amount] of [['嘉定分公司','0248','8,300.00'],['松江分公司','0249','12,560.00']]){
+ const company='东屿精密传动设备制造有限公司';
+ const name=company+suffix;
+ const label=mode==='branch'?suffix+'<span>'+company+'</span>':name;
+ const row=document.createElement('article');
+ row.innerHTML='<div class="top"><h2 class="name">'+label+'</h2><button>核对</button></div><div class="meta"><small>PO-'+id+'</small><em>逾期 2 天</em><strong>¥ '+amount+'</strong></div>';
+ if(mode==='branch')row.querySelector('button').setAttribute('aria-label','核对 '+suffix+' PO-'+id);
+ row.querySelector('button').onclick=()=>{dialog.querySelector('p').textContent=name;dialog.showModal()};
+ document.querySelector('section').append(row);
+}
+</script></html>

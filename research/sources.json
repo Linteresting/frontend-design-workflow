@@ -1,0 +1,137 @@
+{
+  "accessed": "2026-12-26",
+  "files": [
+    {
+      "id": "S01",
+      "name": "Anthropic · Frontend Design",
+      "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/frontend-design/SKILL.md",
+      "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+    },
+    {
+      "id": "S02",
+      "name": "OpenAI · Frontend App Builder",
+      "url": "https://github.com/openai/plugins/blob/e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3/plugins/build-web-apps/skills/frontend-app-builder/SKILL.md",
+      "sha256": "9273de02827b29534be28fb2b37154c1571ac38b4e20d3ef5482b7e22af67394"
+    },
+    {
+      "id": "S03",
+      "name": "Gemini · Frontend Design",
+      "url": "https://github.com/google-gemini/demolab/blob/19edd061dae1c4d792928177b7b8a16f0de8e7b6/skills/gemini-frontend-design/SKILL.md",
+      "sha256": "ddb259be8994bd83beaac0c70eaa0d199175c4b54e4200bed5b82c0ec1614e23"
+    },
+    {
+      "id": "S04",
+      "name": "Taste Skill",
+      "url": "https://github.com/Leonxlnx/taste-skill/blob/033b4aa63209158a6a8dd90c8a20bc2e782efbca/skills/taste-skill/SKILL.md",
+      "sha256": "eb02bf1f1b24813f44bcf548d7036327dd0860379e2fc8699a2b1bbfb8c71e78"
+    },
+    {
+      "id": "S05",
+      "name": "Interface Design",
+      "url": "https://github.com/Dammyjay93/interface-design/blob/2f9be3206855bcb2d1d0af262c8bae25cba6658d/.claude/skills/interface-design/SKILL.md",
+      "sha256": "720b31a31276e899fbe3006a33cbfeaceb77a73ba4c27b80d29afd38c8b7b208"
+    },
+    {
+      "id": "S06",
+      "name": "Impeccable · Critique",
+      "url": "https://github.com/pbakaus/impeccable/blob/baf94cc174f06237455ae511b7c0fff5ee38390f/.agents/skills/impeccable/reference/critique.md",
+      "sha256": "794cc594ce5d52ce9b3804291176559d475f768dd6d80c13b5e7f91d57fcfce7"
+    },
+    {
+      "id": "S07",
+      "name": "Impeccable · Audit",
+      "url": "https://github.com/pbakaus/impeccable/blob/baf94cc174f06237455ae511b7c0fff5ee38390f/.agents/skills/impeccable/reference/audit.md",
+      "sha256": "1e62235cf69a81b2e759b0e9c225d593045b49d43a08d1c20e0099a47f0ddaf9"
+    },
+    {
+      "id": "S08",
+      "name": "gstack · Design Shotgun",
+      "url": "https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/design-shotgun/SKILL.md",
+      "sha256": "fb7a9378dffcb753550ec333b37066f611f7d98f7dea887042f349c09924f8ee"
+    },
+    {
+      "id": "S09",
+      "name": "gstack · Plan Design Review",
+      "url": "https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/plan-design-review/sections/checklist.md",
+      "sha256": "1844bcab2e3e9b458698af93deb6442e10ebf3ee87789497f490a3f99cbffd41"
+    },
+    {
+      "id": "S10",
+      "name": "gstack · Design Taste",
+      "url": "https://github.com/garrytan/gstack/blob/5e799b65190b66681baa41d6810e049fb21b4ea0/design-taste/SKILL.md",
+      "sha256": "5bf88e325c5d16ef4b2bbee6696fbd6bc1171f51f2d68a91aae1e734e6b991d5"
+    },
+    {
+      "id": "S11",
+      "name": "UI UX Pro Max · 检索",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/90e9891cddb678badb49465bb1ebf26bdb868f07/src/ui-ux-pro-max/scripts/core.py",
+      "sha256": "55d231fdf0905d68b609a617e7277aef0567774c35cc14938fe277d4761872ba"
+    },
+    {
+      "id": "S12",
+      "name": "UI UX Pro Max · 设计系统",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/90e9891cddb678badb49465bb1ebf26bdb868f07/src/ui-ux-pro-max/scripts/design_system.py",
+      "sha256": "f5a887dc7bb349f357acf011243799363852fcd188814cecefde711acc750335"
+    },
+    {
+      "id": "S13",
+      "name": "Google Labs · DESIGN.md 规范",
+      "url": "https://github.com/google-labs-code/design.md/blob/326ec860e51fce0241ce4d750df0fe880a374759/docs/spec.md",
+      "sha256": "8cb9671805be22b27ab12e4613312682716115fd40d6b17b5152dc11e9c99f7a"
+    },
+    {
+      "id": "S14",
+      "name": "Stitch · Extract Design MD",
+      "url": "https://github.com/google-labs-code/stitch-skills/blob/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-design/skills/extract-design-md/SKILL.md",
+      "sha256": "479b62716bcd90e239a0e6766d490050b2281e12f6cd2cd58f86b29fe6a323ba"
+    },
+    {
+      "id": "S15",
+      "name": "Stitch · Enhance Prompt",
+      "url": "https://github.com/google-labs-code/stitch-skills/blob/5f0a59a4b58fd4e1eac60b95447bfb8005412902/plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+      "sha256": "ccb200c798072438b642b1fa6a5c515563159e2fab3d56e813d76d8afa9a7ce6"
+    },
+    {
+      "id": "S16",
+      "name": "Figma · MCP 指南",
+      "url": "https://github.com/figma/mcp-server-guide/blob/e72fb1f3551281c6e044c1fc6fcdb7e70317ff1e/README.md",
+      "sha256": "0eedb3e68cdf815159123d5f33da2a833ef2544266e5eb228d964036d564a2df"
+    },
+    {
+      "id": "S17",
+      "name": "shadcn/ui · 组件 Skill",
+      "url": "https://github.com/shadcn-ui/ui/blob/7d685c2bd1f478c9227ccf762c5724d98d15bbcd/skills/shadcn/SKILL.md",
+      "sha256": "d14f1e8deb946bce9f139aaca6554b63eb245faa71f86b2072c189ba35ab3944"
+    },
+    {
+      "id": "S18",
+      "name": "Vercel · Web Design Guidelines",
+      "url": "https://github.com/vercel-labs/agent-skills/blob/18e8440f8e9eebe072fe1617bf19af957e942a97/skills/web-design-guidelines/SKILL.md",
+      "sha256": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070"
+    },
+    {
+      "id": "S19",
+      "name": "Vercel · 规则原文",
+      "url": "https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md",
+      "sha256": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
+    },
+    {
+      "id": "S20",
+      "name": "Chrome DevTools · a11y",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/2b6ac5072dec6da8b4812b135739c0e103f09f6f/skills/a11y-debugging/SKILL.md",
+      "sha256": "e6e1620e4c1d54bef04c3de1bdabb327602b62b7b3db703557865eac84b871b1"
+    },
+    {
+      "id": "S21",
+      "name": "Modern Web Guidance",
+      "url": "https://github.com/GoogleChrome/modern-web-guidance/blob/f86bda736bdb4cf7391e097b74adb0c2c8b700d0/README.md",
+      "sha256": "6fea75bfa118b1f2f6c764b5bd0ed8c321e7e6c8b64487584d4af2d631f875d4"
+    },
+    {
+      "id": "S22",
+      "name": "Anthropic · Skill Creator",
+      "url": "https://github.com/anthropics/skills/blob/719bc4d770751e89b8937629f83a2f87bcdef070/skills/skill-creator/SKILL.md",
+      "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf"
+    }
+  ]
+}
