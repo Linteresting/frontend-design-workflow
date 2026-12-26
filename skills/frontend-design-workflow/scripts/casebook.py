@@ -15,6 +15,10 @@ HINTS = {
     'C07': '色彩 对比 状态 深色 灰度 contrast grayscale',
     'C08': '跳动 批量 选择 位移 layout shift batch',
     'C09': '按钮 无响应 点击 事件 重复 绑定 duplicate id',
+    'C10': '主从列表 双栏 预览 打开 跳转 selection preview inspector',
+    'C11': '对齐 卡片 网格 分割线 首屏下方 grid alignment card',
+    'C12': '筛选 清空 换行 日期 占位 toolbar orphan date placeholder',
+    'C13': '并列按钮 样式 操作 链接 同级 peer actions styling',
 }
 
 

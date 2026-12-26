@@ -13,6 +13,10 @@ Start with the symptom. Reuse a test when its failure mechanism matches. Keep pr
 | C07 | A short status depends entirely on hue | Add a concise label and separate by weight or shape | Check both themes and a grayscale render |
 | C08 | A surprising jump after filtering or selection | Reserve toolbar space, keep scope and the selected item's location visible | Compare row position before and after selection at a tight height |
 | C09 | A visible control receives pointer hits but does nothing | Check its ID against hidden elements, including SVG symbols. Activate and assert the actual state change | A shared CSS class across buttons is normal. A shared ID can wire the wrong element |
+| C10 | Clicking the main row navigates past a visible inspector | Select by stable key, update the inspector and require an explicit open command | Without an inspector, direct navigation can be the right behavior |
+| C11 | Neighboring dashboard cards drift vertically below the fold | Use shared row tracks and aligned heading separators. Test unequal content lengths | Do not force independent timelines or stacked phone cards to equal heights |
+| C12 | Date and reset wrap alone despite spare space | Plan field widths from the container, use a named date filter and collapse or rebalance as a group | Keep persistent labels in data entry. Test populated filters and clear |
+| C13 | A button and plain link look unrelated within one action group | Preserve semantics and align comparable commands visually | Deliberate primary, destructive and disabled states need distinct treatment |
 
 ## Learning loop
 

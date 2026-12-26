@@ -6,9 +6,11 @@ Select by the decision the person makes. Use only relevant sections. A page ofte
 
 Ask what gets opened first and what mistake an impressive chart might hide. A manager compares departments, a practitioner needs a named item, its cause, next action and deadline. Test an exception-first list against an overview. A count should open the **same population**, including any active scope. Explain overlapping categories. Treat a chart as a view of a defined population, with labels and reachable alternatives. Remove charts that only decorate empty space. Compare the first useful action's position at laptop and phone widths.
 
+Use one grid for adjacent panels that read as rows. Check the heading rules and lower edges after content loads. When a persistent inspector is visible, select on row activation and expose an explicit open action. See [contracts](contracts.md).
+
 ## 2. Dense list and table
 
-Design the row before the toolbar. Identify the minimum fields for choosing between similar records, the quantities aligned across rows and the safest next action. Put lookup context under the name, compare like dates and units, and keep filters and selection scope visible. Consider inline expansion or an overflow menu for infrequent details. Keep an important action reachable without lateral discovery. At intermediate widths check a real long row, the rightmost action and fixed-cell collisions inside the scrollport. Test keyboard access to secondary actions, including how to escape. A matrix that really requires two dimensions may scroll locally.
+Design the row before the toolbar. Give equivalent row commands one visual family, including navigational links. Plan the full filter set with reset, a filled date and the longest expected selection. Identify the minimum fields for choosing between similar records, the quantities aligned across rows and the safest next action. Put lookup context under the name, compare like dates and units, and keep filters and selection scope visible. Consider inline expansion or an overflow menu for infrequent details. Keep an important action reachable without lateral discovery. At intermediate widths check a real long row, the rightmost action and fixed-cell collisions inside the scrollport. Test keyboard access to secondary actions, including how to escape. A matrix that really requires two dimensions may scroll locally.
 
 ## 3. Complex form
 

@@ -264,3 +264,128 @@ function compare(
   return issues;
 }
 module.exports = { measure, inspect, checkpoint, compare };
+
+// Declare only relationships expected to hold at this particular breakpoint.
+// No text, field values or identifying attributes leave the page.
+async function layout(page, groups, { tolerance = 1 } = {}) {
+  const edges = [
+    "top",
+    "bottom",
+    "left",
+    "right",
+    "width",
+    "height",
+    "centerY",
+  ];
+  const styles = [
+    "borderTopWidth",
+    "borderTopStyle",
+    "borderTopColor",
+    "borderRadius",
+    "backgroundColor",
+    "color",
+    "fontSize",
+    "fontWeight",
+    "paddingInlineStart",
+    "paddingInlineEnd",
+    "boxShadow",
+  ];
+  if (
+    !Array.isArray(groups) ||
+    !groups.length ||
+    !Number.isFinite(tolerance) ||
+    tolerance < 0
+  )
+    throw new TypeError("Supply layout groups and a nonnegative tolerance");
+  for (const g of groups) {
+    selector(g.selector);
+    if (g.within !== undefined) selector(g.within);
+    if (
+      !g.name ||
+      !Array.isArray(g.match) ||
+      !g.match.length ||
+      g.match.some((k) => !edges.includes(k) && k !== "appearance")
+    )
+      throw new TypeError("Provide a named group and valid match keys");
+    if (g.count !== undefined && (!Number.isInteger(g.count) || g.count < 2))
+      throw new TypeError("Expected at least two elements");
+  }
+  return page.evaluate(
+    ({ groups, tolerance, styles }) => {
+      const results = [],
+        issues = [];
+      const visible = (root, selector) =>
+        [...root.querySelectorAll(selector)].filter((el) => {
+          const box = el.getBoundingClientRect();
+          if (
+            !box.width ||
+            !box.height ||
+            getComputedStyle(el).visibility !== "visible"
+          )
+            return false;
+          for (let p = el; p; p = p.parentElement)
+            if (+getComputedStyle(p).opacity === 0) return false;
+          return true;
+        });
+      for (const group of groups) {
+        const parents = group.within
+          ? visible(document, group.within)
+          : [document];
+        if (!parents.length) issues.push("absent-group:" + group.name);
+        parents.forEach((parent, i) => {
+          const key = group.within ? group.name + "[" + i + "]" : group.name;
+          const members = visible(parent, group.selector);
+          const row = {
+            name: key,
+            count: members.length,
+            spread: {},
+            styles: [],
+          };
+          results.push(row);
+          if (
+            members.length < 2 ||
+            (group.count !== undefined && group.count !== members.length)
+          ) {
+            issues.push("count:" + key);
+            return;
+          }
+          const rects = members.map((n) => n.getBoundingClientRect());
+          for (const field of group.match) {
+            if (field === "appearance") {
+              const computed = members.map((el) => getComputedStyle(el));
+              row.styles = styles.filter((property) =>
+                computed.some(
+                  (style) => style[property] !== computed[0][property],
+                ),
+              );
+              if (row.styles.length) issues.push("appearance:" + key);
+            } else {
+              const values = rects.map((r) =>
+                field === "centerY" ? r.top + r.height / 2 : r[field],
+              );
+              const delta = Math.max(...values) - Math.min(...values);
+              row.spread[field] = Math.round(delta * 100) / 100;
+              if (delta > tolerance) issues.push(field + ":" + key);
+            }
+          }
+        });
+      }
+      return { results, issues };
+    },
+    { groups, tolerance, styles },
+  );
+}
+
+// Use observed opaque keys. Navigation and clicks stay under the caller's control.
+function checkSelection({ expected, selected, preview, open, stayed }) {
+  if (typeof expected !== "string" || !expected.trim())
+    throw new TypeError("Expected a stable selected key");
+  const issues = [];
+  if (stayed !== true) issues.push("left-list");
+  if (expected !== selected) issues.push("selection");
+  if (expected !== preview) issues.push("preview");
+  if (expected !== open) issues.push("open-target");
+  return issues;
+}
+module.exports.layout = layout;
+module.exports.checkSelection = checkSelection;

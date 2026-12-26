@@ -56,3 +56,22 @@ assert.deepEqual(compare(before, await read()), [])
 Use an explicit anchor after scrolling and focusing it, then wait for the destination's ready state independently of the assertion. Pass `scrollRoot` for a scrolling panel. Return comparison expects loaded keys in order, the anchor, its visible midpoint, focus within that row, scroll and position within 8 CSS px by default. `focus:false` is for a justified alternative focus contract. For live changes, test a defined fallback separately.
 
 For drill-down use `compare(a,b,{mode:'population'})` with stable IDs for **all** matched records in a small fixed sample. Order can change. Compare a canonical representation of the actual scope on each side. For virtualized, paged or aggregated data use a representative complete fixture or an independently checked ID mapping and count. A missing or empty sample cannot prove the positive case. Use `allowEmpty:true` only for deliberate population empty-state tests. Store raw identifiers locally, redact reports.
+
+## Check relationships, not only isolated controls
+
+Use `layout` on the current render after content settles. Declare peer groups at the widths where each relationship should hold. It checks visible elements including those below the fold. Scroll to trigger lazy content first. With `within` each matched parent is tested separately. Choose the actual control boxes, avoiding wrappers and popovers. The default tolerance is one CSS pixel.
+
+```js
+const {layout, checkSelection} = require(process.env.SKILL_DIR + '/scripts/probe.cjs')
+const report = await layout(page, [
+  {name:'pair',selector:'.summary, .health',count:2,match:['top','bottom']},
+  {name:'filters',selector:'.filters > .control',count:5,match:['centerY']},
+  {name:'commands',within:'.result',selector:'.actions > :is(a,button)',
+    count:2,match:['top','height','appearance']}
+])
+assert.deepEqual(report.issues, [])
+```
+
+Supported comparisons are top, bottom, left, right, centerY, width, height and appearance. Appearance flags differences in the rendered controls' border, color, padding, corner, shadow and typography properties. Treat these as review candidates. Do not assert matching appearance on intentionally different command levels or hover states. A wrapped toolbar can have its own alignment groups.
+
+For a visible split pane, activate the ordinary row with the existing test runner. Read the selected row key, inspector key and Open destination independently. Check `checkSelection({expected,selected,preview,open,stayed})` returns an empty array. Set stayed from observed list continuity, not a fixed success flag. Then actually open the record and verify its identity. On a narrow screen with no pane, test the alternate interaction separately.
